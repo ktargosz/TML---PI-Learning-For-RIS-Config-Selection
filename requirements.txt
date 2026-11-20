@@ -1,0 +1,19 @@
+# TML Final Project - Power-Informed RIS Learning
+# Python 3.10+
+
+# Deep learning
+torch>=2.2,<3.0
+
+# Numerical computing
+numpy>=1.24,<3.0
+scipy>=1.10
+
+# Data processing
+pandas>=2.0
+scikit-learn>=1.3
+
+# Visualization
+matplotlib>=3.7
+
+# Experiment utilities
+tqdm>=4.65
