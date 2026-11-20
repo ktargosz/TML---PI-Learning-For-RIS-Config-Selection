@@ -1,21 +1,12 @@
 # Python environment
 .venv/
 venv/
+
+# Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Local configuration
 .env
 .vscode/
-
-# Dataset files
-data/*.npz
-
-# Trained model checkpoints
-results/models/
-*.pt
-*.pth
-
-# Temporary files
-*.log
-.pytest_cache/
