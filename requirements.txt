@@ -17,3 +17,6 @@ matplotlib>=3.7
 
 # Experiment utilities
 tqdm>=4.65
+
+# DeepMIMO
+deepmimo==4.0.0

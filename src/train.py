@@ -154,7 +154,7 @@ def train(args):
     )
 
     train_loader, val_loader, _ = get_dataloaders(
-        DATA_PATH,
+        args.dataset,
         batch_size=args.batch_size
     )
 
@@ -274,8 +274,14 @@ def train(args):
     if args.controlled:
         name += "_controlled"
 
-    model_dir = RESULTS_DIR / "models"
-    history_dir = RESULTS_DIR / "history"
+    experiment_dir = (
+    RESULTS_DIR / args.experiment_tag
+    if args.experiment_tag
+    else RESULTS_DIR
+    )   
+
+    model_dir = experiment_dir / "models"
+    history_dir = experiment_dir / "history"
 
     model_dir.mkdir(parents=True, exist_ok=True)
     history_dir.mkdir(parents=True, exist_ok=True)
@@ -297,13 +303,17 @@ def train(args):
         writer.writerows(history)
 
     # Append summary of this run
-    summary_path = RESULTS_DIR / "experiment_summary.csv"
+    summary_path = experiment_dir / "experiment_summary.csv"
 
     summary = {
         "name": name,
+        "dataset": args.dataset,
+        "experiment_tag": args.experiment_tag,
         "loss": args.loss,
         "lambda_ce": args.lambda_ce,
         "temperature": args.temperature,
+        "beta": args.beta,
+        "controlled": args.controlled,
         "seed": args.seed,
         "best_epoch": best_epoch,
         "val_accuracy": final_val["accuracy"],
@@ -372,6 +382,20 @@ def main():
     "--controlled",
     action="store_true",
     help="Run all 200 epochs and select by validation power"
+    )
+    
+    parser.add_argument(
+    "--dataset",
+    type=str,
+    default=DATA_PATH,
+    help="Path to the DeepMIMO dataset"
+    )
+
+    parser.add_argument(
+        "--experiment-tag",
+        type=str,
+        default="",
+        help="Experiment identifier, e.g. 4x16 or 8x8"
     )
 
     args = parser.parse_args()

@@ -1,12 +1,15 @@
-# Python environment
+# Python environments
 .venv/
-venv/
-
-# Python cache
+.venv-*/
 __pycache__/
 *.pyc
-.pytest_cache/
 
-# Local configuration
-.env
-.vscode/
+# DeepMIMO raw scenario data
+data/deepmimo_raw/
+data/processed_deepmimo_pilot/
+
+# Generated training outputs
+results/models/
+results/history/
+results/4x16/
+results/8x8/
