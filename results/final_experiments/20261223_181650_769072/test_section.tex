@@ -1,0 +1,26 @@
+\subsection{Held-Out Test Performance}
+We evaluated all methods on the same 188 test locations. We computed the exact expectation for uniform random selection and chose the majority codeword using training labels alone. For uniform label smoothing (LS), we fixed $\epsilon=0.10$ and repeated the original training and validation procedure for each panel and seed. The ten additional runs bring the total to 30.
+
+\begin{table}[tb]\centering\caption{Test accuracy and normalized power (\%). Learned methods show the mean $\pm$ sample standard deviation over five seeds.\label{tab:test}}\footnotesize\setlength{\tabcolsep}{2.6pt}\begin{tabular}{@{}llrr@{}}\toprule
+Panel & Method & Accuracy & Power\\\midrule
+$8\times8$ & Random & 1.56 & 2.78\\
+$8\times8$ & Majority & 83.51 & 86.44\\
+$8\times8$ & Hard & $96.91\pm0.69$ & $98.56\pm0.41$\\
+$8\times8$ & Soft & $97.66\pm0.61$ & $99.12\pm0.26$\\
+$8\times8$ & LS & $97.02\pm0.71$ & $98.55\pm0.31$\\
+$4\times16$ & Random & 1.56 & 3.97\\
+$4\times16$ & Majority & 57.45 & 73.73\\
+$4\times16$ & Hard & $87.87\pm0.69$ & $97.30\pm0.38$\\
+$4\times16$ & Soft & $91.17\pm1.17$ & $98.11\pm0.23$\\
+$4\times16$ & LS & $88.83\pm1.46$ & $97.48\pm0.39$\\
+\bottomrule\end{tabular}\end{table}
+
+We averaged paired power differences over seeds at each location, then resampled occupied test blocks with replacement 10,000 times. Each draw retained all receivers in each sampled block. The 95\% percentile intervals describe spatial uncertainty conditional on the fitted models. Nearby blocks may remain correlated.
+
+\begin{table}[tb]\centering\caption{Paired differences in normalized test power in percentage points with 95\% spatial block bootstrap intervals.\label{tab:contrasts}}\footnotesize\setlength{\tabcolsep}{2.6pt}\begin{tabular}{@{}llrr@{}}\toprule
+Panel & Contrast & Mean & Interval\\\midrule
+$8\times8$ & Soft $-$ Hard & $+0.56$ & $[+0.01,+1.19]$\\
+$8\times8$ & Soft $-$ LS & $+0.57$ & $[+0.01,+1.18]$\\
+$4\times16$ & Soft $-$ Hard & $+0.81$ & $[+0.14,+1.55]$\\
+$4\times16$ & Soft $-$ LS & $+0.63$ & $[-0.54,+2.02]$\\
+\bottomrule\end{tabular}\end{table}
